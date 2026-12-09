@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 01 — Planejando um projeto | PAC</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="assets/deck.css">
+</head>
+<body data-footer="Aula 01 · Planejando um projeto">
+<div class="reveal"><div class="slides">
+
+<section class="cover" data-kicker="Projeto de Ambiente Computacional · Aula 01" data-h1="Planejando um projeto" data-h3="Do problema ao plano: escopo, cronograma, custos, equipe e riscos"></section>
+
+<section data-title="Hoje">
+  <div class="grid-2">
+    <div>
+      <ol>
+        <li>O que é (e o que não é) um projeto</li>
+        <li>Ciclos de vida: preditivo, ágil e híbrido</li>
+        <li>Nosso caso: o Assistente de Resoluções da UERJ</li>
+        <li>O plano, peça por peça: objetivo, escopo, EAP, cronograma, custos, equipe e riscos</li>
+        <li>Project Model Canvas: o plano em uma página</li>
+        <li>Mão na massa: o canvas do projeto da disciplina</li>
+      </ol>
+    </div>
+    <div class="highlight-box">
+      <h4>Ao final da aula você deve saber</h4>
+      <ul class="small">
+        <li>Escrever um objetivo SMART e um escopo com o que fica <em>de fora</em></li>
+        <li>Quebrar um projeto em uma EAP e achar o caminho crítico</li>
+        <li>Montar um orçamento com reserva de contingência</li>
+        <li>Classificar riscos por probabilidade × impacto e escolher uma resposta</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="divider" data-num="Parte 1" data-h1="Projetos" data-sub="Esforço temporário, resultado único"></section>
+
+<section data-title="1.1 — Projeto × operação">
+  <div class="grid-60-40">
+    <div>
+      <p>Um <strong>projeto</strong> é um esforço <strong>temporário</strong> para criar um produto, serviço ou resultado <strong>único</strong> (PMI).</p>
+      <ul class="small">
+        <li><strong>Temporário</strong>: tem início e fim definidos. Termina quando o objetivo é atingido (ou quando se decide parar).</li>
+        <li><strong>Único</strong>: o resultado nunca foi feito exatamente assim antes.</li>
+        <li><strong>Elaboração progressiva</strong>: o plano fica mais detalhado à medida que se aprende.</li>
+      </ul>
+      <p class="small">A <strong>operação</strong> é o trabalho contínuo e repetitivo que mantém o negócio funcionando. Um projeto costuma terminar entregando algo que vira operação.</p>
+    </div>
+    <div class="svg-container">
+      <svg viewBox="0 0 360 220" font-family="Segoe UI, Arial" font-size="13">
+        <rect x="10" y="40" width="160" height="70" rx="8" fill="#e6f0f8" stroke="#004b87"/>
+        <text x="90" y="70" text-anchor="middle" fill="#004b87" font-weight="700">Projeto</text>
+        <text x="90" y="90" text-anchor="middle" fill="#333">implantar o sistema</text>
+        <path d="M172,75 L198,75" stroke="#004b87" stroke-width="2" marker-end="url(#a1)"/>
+        <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#004b87"/></marker></defs>
+        <rect x="200" y="40" width="150" height="70" rx="8" fill="#f0fdf4" stroke="#047857"/>
+        <text x="275" y="70" text-anchor="middle" fill="#047857" font-weight="700">Operação</text>
+        <text x="275" y="90" text-anchor="middle" fill="#333">manter, atender, atualizar</text>
+        <text x="90" y="140" text-anchor="middle" fill="#666">tem fim</text>
+        <text x="275" y="140" text-anchor="middle" fill="#666">contínua</text>
+        <text x="180" y="190" text-anchor="middle" fill="#333">Em ambiente computacional, quase tudo</text>
+        <text x="180" y="208" text-anchor="middle" fill="#333">que o projeto entrega precisa ser <tspan font-weight="700">operado</tspan> depois.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section data-title="⚡ Quest rápida — Projeto ou operação?">
+  <div class="game-card quest">
+    <h4>Regras <span class="timer">5 min</span></h4>
+    <p class="small">Levante a mão: <strong>P</strong> (projeto) ou <strong>O</strong> (operação). Justifique com as duas características do slide anterior.</p>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="statement"><b class="n">1</b>Migrar o e-mail da universidade para a nuvem <span class="fragment answer">→ P</span></div>
+      <div class="statement"><b class="n">2</b>Fazer o backup diário dos servidores <span class="fragment answer">→ O</span></div>
+      <div class="statement"><b class="n">3</b>Instalar Wi-Fi novo em um pavilhão <span class="fragment answer">→ P</span></div>
+    </div>
+    <div>
+      <div class="statement"><b class="n">4</b>Atender os chamados do help desk <span class="fragment answer">→ O</span></div>
+      <div class="statement"><b class="n">5</b>Aplicar os patches de segurança do mês <span class="fragment answer">→ O</span></div>
+      <div class="statement"><b class="n">6</b>Atualizar todos os servidores para um novo SO até julho <span class="fragment answer">→ P (tem prazo e resultado único)</span></div>
+    </div>
+  </div>
+  <aside class="notes">O item 6 gera discussão: atualizar é rotina, mas uma migração em massa com prazo e escopo fechados é projeto. O item 5 é o contraponto: patch mensal é processo recorrente.</aside>
+</section>
+
+<section data-title="1.2 — As restrições do projeto">
+  <div class="grid-2">
+    <div class="svg-container">
+      <svg viewBox="0 0 340 260" font-family="Segoe UI, Arial" font-size="15">
+        <polygon points="170,20 320,230 20,230" fill="#e6f0f8" stroke="#004b87" stroke-width="3"/>
+        <text x="170" y="12" text-anchor="middle" fill="#004b87" font-weight="700">Escopo</text>
+        <text x="20" y="252" fill="#004b87" font-weight="700">Prazo</text>
+        <text x="320" y="252" text-anchor="end" fill="#004b87" font-weight="700">Custo</text>
+        <text x="170" y="160" text-anchor="middle" fill="#047857" font-weight="700">Qualidade</text>
+        <text x="170" y="180" text-anchor="middle" fill="#666" font-size="12">(e riscos, recursos…)</text>
+      </svg>
+    </div>
+    <div>
+      <p class="small">Mexer em um vértice mexe nos outros. Se a Reitoria pede o sistema <strong>em metade do tempo</strong>, algo cede: escopo, custo ou qualidade.</p>
+      <div class="warning-box">
+        <h4>Por que projetos de TI costumam dar errado</h4>
+        <ul class="small">
+          <li>Objetivo vago, e ninguém sabe dizer quando acabou</li>
+          <li>Escopo que cresce sem controle (<em>scope creep</em>)</li>
+          <li>Prazo definido antes de entender o trabalho</li>
+          <li>Stakeholders importantes ouvidos tarde demais</li>
+          <li>Riscos conhecidos, mas sem dono nem plano</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-title="1.3 — Ciclos de vida: preditivo, ágil ou híbrido">
+  <table class="academic-table">
+    <tr><th></th><th>Preditivo (cascata)</th><th>Adaptativo (ágil)</th><th>Híbrido</th></tr>
+    <tr><td><strong>Planejamento</strong></td><td>Detalhado no início</td><td>Contínuo, a cada iteração</td><td>Macro no início, detalhe por iteração</td></tr>
+    <tr><td><strong>Entrega</strong></td><td>Uma, no fim</td><td>Incrementos frequentes</td><td>Marcos + incrementos</td></tr>
+    <tr><td><strong>Mudanças</strong></td><td>Caras, via controle formal</td><td>Esperadas e bem-vindas</td><td>Controladas por fase</td></tr>
+    <tr><td><strong>Combina com</strong></td><td>Cabeamento, obra de datacenter, compra de hardware</td><td>Software com requisitos incertos</td><td>Sistema novo + infraestrutura</td></tr>
+  </table>
+  <div class="note-box mt"><p class="small"><strong>Nenhum é "o certo".</strong> A escolha depende de quanto se sabe sobre o problema e de quanto custa mudar de ideia. Ágil é o tema da próxima aula; hoje montamos o plano que <em>qualquer</em> abordagem precisa ter.</p></div>
+</section>
+
+<section class="divider" data-num="Parte 2" data-h1="Nosso caso" data-sub="Um problema real da universidade"></section>
+
+<section data-title="2.1 — O Assistente de Resoluções da UERJ">
+  <div class="grid-60-40">
+    <div>
+      <h4>O problema</h4>
+      <p class="small">O aluno não sabe com facilidade quais são seus direitos: trancamento, prazos, segunda chamada, jubilamento… As resoluções que regem a universidade estão espalhadas, muitas em PDF escaneado, em linguagem jurídica.</p>
+      <h4>A ideia</h4>
+      <p class="small">Um portal que reúne as resoluções <strong>vigentes</strong>, com busca e um <strong>chat que responde citando o artigo e o link da fonte</strong>.</p>
+    </div>
+    <div class="highlight-box">
+      <h4>Onde entra o ambiente computacional</h4>
+      <ul class="small">
+        <li>Hospedar no datacenter da UERJ ou na nuvem?</li>
+        <li>Modelo de linguagem via API (custo por uso) ou rodando localmente (custo de GPU)?</li>
+        <li>Onde ficam os dados? Perguntas podem conter dados pessoais (LGPD).</li>
+        <li>Quem opera, atualiza e paga depois que o projeto acabar?</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Perguntar à turma: quem já teve dificuldade de achar uma regra da universidade? Usar as respostas para motivar os stakeholders do próximo slide.</aside>
+</section>
+
+<section data-title="2.2 — Stakeholders: quem afeta e quem é afetado">
+  <div class="grid-60-40">
+    <div class="svg-container">
+      <svg viewBox="0 0 440 300" font-family="Segoe UI, Arial" font-size="12">
+        <rect x="40" y="10" width="190" height="130" fill="#fef3c7"/>
+        <rect x="235" y="10" width="190" height="130" fill="#fee2e2"/>
+        <rect x="40" y="145" width="190" height="130" fill="#f1f5f9"/>
+        <rect x="235" y="145" width="190" height="130" fill="#dcfce7"/>
+        <text x="135" y="30" text-anchor="middle" font-weight="700" fill="#92400e">Manter satisfeito</text>
+        <text x="330" y="30" text-anchor="middle" font-weight="700" fill="#991b1b">Gerenciar de perto</text>
+        <text x="135" y="165" text-anchor="middle" font-weight="700" fill="#475569">Monitorar</text>
+        <text x="330" y="165" text-anchor="middle" font-weight="700" fill="#166534">Manter informado</text>
+        <text x="135" y="65" text-anchor="middle">Reitoria</text>
+        <text x="135" y="85" text-anchor="middle">Assessoria jurídica</text>
+        <text x="330" y="60" text-anchor="middle">Sub-reitoria de Graduação</text>
+        <text x="330" y="80" text-anchor="middle">Conselhos (donos das normas)</text>
+        <text x="330" y="100" text-anchor="middle">TI da universidade (hospeda)</text>
+        <text x="135" y="200" text-anchor="middle">Fornecedor de nuvem / API</text>
+        <text x="135" y="220" text-anchor="middle">Comunidade externa</text>
+        <text x="330" y="200" text-anchor="middle">Alunos e DCE</text>
+        <text x="330" y="220" text-anchor="middle">Coordenações de curso</text>
+        <text x="232" y="294" text-anchor="middle" fill="#333" font-weight="700">Interesse →</text>
+        <text x="18" y="142" text-anchor="middle" fill="#333" font-weight="700" transform="rotate(-90 18 142)">Poder →</text>
+      </svg>
+    </div>
+    <div>
+      <p class="small">Mapear cedo evita a pior surpresa: alguém com poder de veto que só aparece na véspera da entrega.</p>
+      <div class="note-box"><p class="small">A assessoria jurídica tem pouco interesse no sistema, mas pode barrá-lo: se o chat der uma resposta errada sobre um direito, quem responde?</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="divider" data-num="Parte 3" data-h1="O plano do projeto" data-sub="Peça por peça, aplicado ao Assistente"></section>
+
+<section data-title="3.1 — Existe uma ordem? Sim, mas ela dá voltas">
+  <div class="svg-container">
+    <svg viewBox="0 0 1100 210" font-family="Segoe UI, Arial" font-size="15">
+      <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#004b87"/></marker></defs>
+      <g text-anchor="middle" font-weight="600">
+        <rect x="5" y="40" width="120" height="56" rx="8" fill="#004b87"/><text x="65" y="73" fill="#fff">Problema</text>
+        <rect x="143" y="40" width="120" height="56" rx="8" fill="#004b87"/><text x="203" y="73" fill="#fff">Objetivo</text>
+        <rect x="281" y="40" width="120" height="56" rx="8" fill="#004b87"/><text x="341" y="73" fill="#fff">Escopo</text>
+        <rect x="419" y="40" width="120" height="56" rx="8" fill="#007bc0"/><text x="479" y="73" fill="#fff">EAP</text>
+        <rect x="557" y="40" width="120" height="56" rx="8" fill="#007bc0"/><text x="617" y="73" fill="#fff">Cronograma</text>
+        <rect x="695" y="40" width="120" height="56" rx="8" fill="#007bc0"/><text x="755" y="73" fill="#fff">Custos</text>
+        <rect x="833" y="40" width="120" height="56" rx="8" fill="#047857"/><text x="893" y="73" fill="#fff">Equipe</text>
+        <rect x="971" y="40" width="120" height="56" rx="8" fill="#e53e3e"/><text x="1031" y="73" fill="#fff">Riscos</text>
+      </g>
+      <g stroke="#004b87" stroke-width="2" marker-end="url(#a2)">
+        <line x1="125" y1="68" x2="141" y2="68"/><line x1="263" y1="68" x2="279" y2="68"/><line x1="401" y1="68" x2="417" y2="68"/>
+        <line x1="539" y1="68" x2="555" y2="68"/><line x1="677" y1="68" x2="693" y2="68"/><line x1="815" y1="68" x2="831" y2="68"/><line x1="953" y1="68" x2="969" y2="68"/>
+      </g>
+      <path d="M1031,98 C1031,175 341,175 341,100" fill="none" stroke="#e53e3e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a2)"/>
+      <text x="686" y="195" text-anchor="middle" fill="#e53e3e">um risco grande ou um custo alto demais → volta e corta escopo</text>
+    </svg>
+  </div>
+  <div class="grid-2">
+    <p class="small">Não dá para estimar prazo sem saber <strong>o que</strong> será feito, nem custo sem saber <strong>por quanto tempo</strong> e <strong>com quem</strong>.</p>
+    <p class="small">Mas o plano é <strong>iterativo</strong>: o que se descobre nos riscos e nos custos obriga a rever o escopo. Isso é normal e saudável.</p>
+  </div>
+</section>
+
+<section data-title="3.2 — Objetivo SMART">
+  <p class="small"><strong>S</strong>pecific (específico) · <strong>M</strong>easurable (mensurável) · <strong>A</strong>chievable (alcançável) · <strong>R</strong>elevant (relevante) · <strong>T</strong>ime-bound (com prazo)</p>
+  <div class="grid-2">
+    <div class="vs-bad"><b>✗ Vago</b>"Melhorar o acesso dos alunos às resoluções da universidade."</div>
+    <div class="vs-good"><b>✓ SMART</b>"Até 31 de julho, publicar um portal em que 100% das resoluções vigentes da graduação possam ser buscadas, e em que o chat responda <em>com citação da fonte</em> a pelo menos 80% de 50 perguntas reais, validadas pela assessoria jurídica."</div>
+  </div>
+  <div class="highlight-box mt">
+    <h4>Teste rápido</h4>
+    <p class="small">No dia 31 de julho, dá para responder <strong>"atingimos ou não?"</strong> sem discussão? Se não dá, o objetivo ainda não está pronto.</p>
+  </div>
+</section>
+
+<section data-title="3.3 — Escopo: as fronteiras (e o MoSCoW)">
+  <div class="grid-2">
+    <div class="success-box">
+      <h4>Dentro do escopo</h4>
+      <ul class="small">
+        <li>Acervo das resoluções vigentes da graduação</li>
+        <li>Busca por palavra-chave e por tema</li>
+        <li>Chat que responde citando artigo e link</li>
+        <li>Página pública, sem login</li>
+      </ul>
+    </div>
+    <div class="warning-box">
+      <h4>Fora do escopo (escrito!)</h4>
+      <ul class="small">
+        <li>Matrícula, histórico, emissão de documentos</li>
+        <li>Pareceres jurídicos individuais</li>
+        <li>Normas da pós-graduação (fica para a v2)</li>
+        <li>Aplicativo mobile nativo</li>
+      </ul>
+    </div>
+  </div>
+  <table class="academic-table mt">
+    <tr><th>Must have</th><th>Should have</th><th>Could have</th><th>Won't have (agora)</th></tr>
+    <tr><td class="small">Busca + chat com fonte</td><td class="small">Aviso de "norma revogada"</td><td class="small">Resumo em linguagem simples</td><td class="small">Integração com o sistema acadêmico</td></tr>
+  </table>
+</section>
+
+<section data-title="3.4 — MVP: a menor entrega que já resolve o problema">
+  <div class="grid-60-40">
+    <div>
+      <p class="small">O <strong>produto mínimo viável</strong> é a primeira versão capaz de testar a hipótese principal com usuários reais. A hipótese aqui:</p>
+      <div class="highlight-box"><p class="small">"Alunos vão usar um chat que cita a resolução, e as respostas vão estar certas."</p></div>
+      <p class="small">Para testar isso, <strong>não</strong> precisamos de todas as resoluções, nem de design perfeito, nem de app.</p>
+    </div>
+    <div class="card">
+      <h4>MVP (semana 13)</h4>
+      <ul class="small">
+        <li>As ~30 resoluções mais consultadas</li>
+        <li>Chat com citação + botão "esta resposta ajudou?"</li>
+        <li>Piloto com um centro acadêmico</li>
+      </ul>
+      <h4 class="mt">Depois do MVP</h4>
+      <ul class="small"><li>Acervo completo, pós-graduação, resumos, acessibilidade avançada</li></ul>
+    </div>
+  </div>
+</section>
+
+<section data-title="3.5 — EAP: quebrando o trabalho">
+  <p class="small">A <strong>Estrutura Analítica do Projeto</strong> (EAP, ou WBS) divide o escopo em <strong>entregas</strong>, e cada entrega em <strong>pacotes de trabalho</strong> pequenos o bastante para estimar e atribuir a alguém.</p>
+  <div class="wbs">
+    <div class="root">Assistente de Resoluções</div>
+    <div class="level">
+      <div class="pkg"><b>1. Gestão</b><ul><li>Plano do projeto</li><li>Reuniões de status</li><li>Encerramento</li></ul></div>
+      <div class="pkg"><b>2. Acervo</b><ul><li>Inventário das normas</li><li>Digitalização (OCR)</li><li>Revisão do texto</li></ul></div>
+      <div class="pkg"><b>3. Busca e chat</b><ul><li>Indexação</li><li>Chat com citação</li><li>Avaliação das respostas</li></ul></div>
+      <div class="pkg"><b>4. Ambiente</b><ul><li>Hospedagem</li><li>Deploy e backup</li><li>Monitoramento</li></ul></div>
+      <div class="pkg"><b>5. Implantação</b><ul><li>Piloto</li><li>Divulgação</li><li>Passagem para a operação</li></ul></div>
+    </div>
+  </div>
+  <p class="tiny mt">Regra dos 100%: a EAP cobre todo o escopo, e nada fora dele. Se não está na EAP, não será feito (nem custeado).</p>
+</section>
+
+<section data-title="3.6 — Estimando: três pontos (PERT)">
+  <div class="grid-2">
+    <div>
+      <p class="small">Uma estimativa única esconde a incerteza. Peça três números para cada pacote:</p>
+      <ul class="small">
+        <li><strong>O</strong>: otimista (tudo dá certo)</li>
+        <li><strong>M</strong>: mais provável</li>
+        <li><strong>P</strong>: pessimista (os PDFs são piores do que parecem)</li>
+      </ul>
+      <div class="math-box"><p>E = (O + 4M + P) / 6 &nbsp;&nbsp;·&nbsp;&nbsp; σ ≈ (P − O) / 6</p></div>
+    </div>
+    <div class="card">
+      <h4>Exemplo: digitalização (OCR) do acervo</h4>
+      <p class="small">O = 3 dias · M = 5 dias · P = 13 dias</p>
+      <p class="small">E = (3 + 20 + 13) / 6 = <strong>6 dias</strong></p>
+      <p class="small">σ = (13 − 3) / 6 ≈ <strong>1,7 dia</strong></p>
+      <div class="note-box"><p class="small">Repare: o "mais provável" era 5, mas a cauda pessimista puxa a estimativa para 6. Planejar com o M é planejar para atrasar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-title="3.7 — Cronograma e caminho crítico">
+  <div class="gantt">
+    <div class="lbl"></div>
+    <div class="wk">1</div><div class="wk">2</div><div class="wk">3</div><div class="wk">4</div><div class="wk">5</div><div class="wk">6</div><div class="wk">7</div><div class="wk">8</div><div class="wk">9</div><div class="wk">10</div><div class="wk">11</div><div class="wk">12</div><div class="wk">13</div>
+
+    <div class="lbl" style="grid-column:1">A · Requisitos e inventário das normas</div>
+    <div class="bar crit" style="grid-column:2 / span 2">A</div>
+
+    <div class="lbl" style="grid-column:1">B · Digitalização do acervo <span class="tiny">(após A)</span></div>
+    <div class="bar crit" style="grid-column:4 / span 3">B</div>
+
+    <div class="lbl" style="grid-column:1">C · Protótipo da interface <span class="tiny">(após A)</span></div>
+    <div class="bar" style="grid-column:4 / span 2">C</div>
+    <div class="slack" style="grid-column:6 / span 5">folga: 5 sem.</div>
+
+    <div class="lbl" style="grid-column:1">D · Busca e chat <span class="tiny">(após B)</span></div>
+    <div class="bar crit" style="grid-column:7 / span 4">D</div>
+
+    <div class="lbl" style="grid-column:1">E · Integração e deploy <span class="tiny">(após C e D)</span></div>
+    <div class="bar crit" style="grid-column:11 / span 2">E</div>
+
+    <div class="lbl" style="grid-column:1">F · Piloto e ajustes <span class="tiny">(após E)</span></div>
+    <div class="bar crit" style="grid-column:13 / span 2">F</div>
+  </div>
+  <div class="grid-2 mt">
+    <p class="small"><strong style="color:var(--red)">Caminho crítico</strong>: A → B → D → E → F = 2 + 3 + 4 + 2 + 2 = <strong>13 semanas</strong>. Qualquer atraso nessas tarefas atrasa o projeto inteiro.</p>
+    <p class="small">C pode atrasar até <strong>5 semanas</strong> sem afetar o fim. Quer entregar antes? Só adianta acelerar tarefas do caminho crítico.</p>
+  </div>
+</section>
+
+<section data-title="3.8 — Ferramentas">
+  <div class="grid-3">
+    <div class="card"><h4>Quadros e roadmaps</h4><p class="small"><strong>GitHub Projects</strong>, Jira, Trello, Linear. Tarefas ligadas ao código e visão Kanban. Bom para o dia a dia da equipe.</p></div>
+    <div class="card"><h4>Gantt e dependências</h4><p class="small"><strong>ProjectLibre</strong> (livre), MS Project, Smartsheet. Calculam caminho crítico e folgas.</p></div>
+    <div class="card"><h4>Planilha e documento</h4><p class="small">Google Sheets, Notion. Simples e suficientes para projetos pequenos, como o desta disciplina.</p></div>
+  </div>
+  <div class="note-box mt">
+    <p class="small"><strong>E a IA generativa?</strong> Ajuda a rascunhar uma EAP ou uma lista de riscos, mas ela não conhece suas restrições, sua equipe nem a sua universidade. Use como ponto de partida e revise tudo: o plano é responsabilidade da equipe.</p>
+  </div>
+</section>
+
+<section data-title="3.9 — Orçamento">
+  <div class="grid-60-40">
+    <table class="academic-table">
+      <tr><th>Item</th><th>Cálculo</th><th>Valor (R$)</th></tr>
+      <tr><td>Equipe: 3 bolsistas</td><td>3 × 6 meses × 700</td><td>12.600</td></tr>
+      <tr><td>Nuvem: VM + banco</td><td>6 meses × 400</td><td>2.400</td></tr>
+      <tr><td>API do modelo de linguagem</td><td>4 meses × 300</td><td>1.200</td></tr>
+      <tr><td><strong>Subtotal</strong></td><td></td><td><strong>16.200</strong></td></tr>
+      <tr><td>Reserva de contingência</td><td>10%</td><td>1.620</td></tr>
+      <tr><td><strong>Total</strong></td><td></td><td><strong>17.820</strong></td></tr>
+    </table>
+    <div>
+      <p class="tiny">Valores ilustrativos, para exercício.</p>
+      <div class="highlight-box">
+        <h4>CAPEX × OPEX</h4>
+        <p class="small">Servidor próprio é <strong>CAPEX</strong>: investimento alto no início. Nuvem e API são <strong>OPEX</strong>: custo mensal que cresce com o uso. O OPEX continua depois que o projeto termina. Quem vai pagar?</p>
+      </div>
+      <div class="warning-box"><p class="small">A <strong>reserva de contingência</strong> cobre riscos identificados. Sem ela, o primeiro imprevisto vira estouro de orçamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-title="3.10 — Equipe e responsabilidades: matriz RACI">
+  <table class="academic-table raci">
+    <tr><th>Atividade</th><th>Coordenador</th><th>Tech lead</th><th>Bolsistas</th><th>Jurídico</th><th>TI da UERJ</th><th>DCE</th></tr>
+    <tr><td>Aprovar escopo e objetivo</td><td class="A">A</td><td class="R">R</td><td>I</td><td>C</td><td>C</td><td>C</td></tr>
+    <tr><td>Curadoria do acervo</td><td>I</td><td class="A">A</td><td class="R">R</td><td>C</td><td></td><td></td></tr>
+    <tr><td>Desenvolver busca e chat</td><td>I</td><td class="A">A</td><td class="R">R</td><td></td><td></td><td></td></tr>
+    <tr><td>Validar as respostas</td><td class="A">A</td><td>C</td><td class="R">R</td><td class="R">R</td><td></td><td>C</td></tr>
+    <tr><td>Hospedagem e deploy</td><td>I</td><td class="A">A</td><td class="R">R</td><td></td><td>C</td><td></td></tr>
+    <tr><td>Piloto e divulgação</td><td class="A">A</td><td>C</td><td class="R">R</td><td></td><td></td><td class="R">R</td></tr>
+  </table>
+  <p class="small mt"><strong class="R" style="color:var(--uerj-blue)">R</strong> executa · <strong style="color:var(--red)">A</strong> responde pelo resultado (<strong>exatamente um</strong> por linha) · <strong>C</strong> é consultado · <strong>I</strong> é informado</p>
+  <aside class="notes">Pergunta para a turma: por que só pode haver um A? Se dois são responsáveis, ninguém é.</aside>
+</section>
+
+<section data-title="3.11 — Riscos: probabilidade × impacto">
+  <div class="grid-60-40">
+    <div class="risk-matrix">
+      <div class="axis">Alta</div><div class="cell mid"></div><div class="cell hi"><span class="r">R2</span></div><div class="cell hi"></div>
+      <div class="axis">Média</div><div class="cell lo"></div><div class="cell mid"><span class="r">R5</span><span class="r">R6</span></div><div class="cell hi"><span class="r">R1</span></div>
+      <div class="axis">Baixa</div><div class="cell lo"></div><div class="cell lo"><span class="r">R4</span></div><div class="cell mid"><span class="r">R3</span></div>
+      <div class="axis"></div><div class="axis">Impacto baixo</div><div class="axis">Impacto médio</div><div class="axis">Impacto alto</div>
+    </div>
+    <div>
+      <ul class="small">
+        <li><strong>R1</strong>: o chat responde errado sobre um direito</li>
+        <li><strong>R2</strong>: resoluções antigas só existem em PDF escaneado ruim</li>
+        <li><strong>R3</strong>: dados pessoais nas perguntas (LGPD)</li>
+        <li><strong>R4</strong>: custo da API acima do previsto</li>
+        <li><strong>R5</strong>: um bolsista sai no meio do projeto</li>
+        <li><strong>R6</strong>: os alunos não usam o sistema</li>
+      </ul>
+      <p class="tiny">Eixo vertical: probabilidade.</p>
+    </div>
+  </div>
+</section>
+
+<section data-title="3.12 — Respondendo aos riscos">
+  <table class="academic-table">
+    <tr><th>Risco</th><th>Estratégia</th><th>Resposta concreta</th><th>Dono</th></tr>
+    <tr><td>R1 · resposta errada</td><td><strong>Mitigar</strong></td><td>Toda resposta cita a fonte; "não encontrei" quando não houver; teste com as 50 perguntas validadas</td><td>Tech lead</td></tr>
+    <tr><td>R2 · PDF escaneado</td><td><strong>Mitigar</strong></td><td>OCR + revisão manual das 30 normas mais consultadas</td><td>Bolsista</td></tr>
+    <tr><td>R3 · LGPD</td><td><strong>Evitar</strong></td><td>Sem login; logs sem identificação; aviso para não digitar dados pessoais</td><td>Coordenador</td></tr>
+    <tr><td>R4 · custo da API</td><td><strong>Mitigar</strong></td><td>Limite de gasto mensal, cache de respostas, modelo menor</td><td>Tech lead</td></tr>
+    <tr><td>R5 · saída de bolsista</td><td><strong>Mitigar</strong></td><td>Documentação no repositório, trabalho em dupla</td><td>Tech lead</td></tr>
+    <tr><td>R6 · baixa adoção</td><td><strong>Aceitar</strong> (por ora)</td><td>Medir no piloto; se o uso for baixo, rever o escopo</td><td>Coordenador</td></tr>
+  </table>
+  <p class="small mt">Outras estratégias: <strong>transferir</strong> (contrato, seguro, SLA do fornecedor) e <strong>escalar</strong> (o risco está fora da alçada do projeto, como uma mudança de regimento).</p>
+</section>
+
+<section class="divider" data-variant="quest" data-num="Quest" data-h1="🔍 O plano com defeito" data-sub="Ache os problemas antes que eles achem você"></section>
+
+<section data-title="🔍 Quest — O que está errado neste plano?">
+  <div class="grid-40-60">
+    <div class="card">
+      <h4>Portal de Resoluções: plano v0</h4>
+      <p class="small"><strong>Objetivo:</strong> melhorar o acesso às normas.</p>
+      <p class="small"><strong>Prazo:</strong> 1 mês (pedido da Reitoria).</p>
+      <p class="small"><strong>Escopo:</strong> busca, chat, app, integração com o sistema acadêmico e o que mais os alunos pedirem.</p>
+      <p class="small"><strong>Equipe:</strong> todos fazem tudo.</p>
+      <p class="small"><strong>Orçamento:</strong> R$ 5.000 para servidores.</p>
+      <p class="small"><strong>Riscos:</strong> atrasos.</p>
+    </div>
+    <div>
+      <div class="game-card quest"><h4>Em duplas <span class="timer">7 min</span></h4><p class="small">Ache <strong>6 problemas</strong> e proponha a correção de cada um.</p></div>
+      <ol class="small">
+        <li class="fragment answer">Objetivo não é SMART: não mede nada e não tem data</li>
+        <li class="fragment answer">Prazo imposto antes de conhecer o escopo e estimar</li>
+        <li class="fragment answer">Escopo aberto ("o que mais pedirem") e sem lista do que fica de fora</li>
+        <li class="fragment answer">Sem papéis: se todos fazem tudo, ninguém responde por nada (falta RACI)</li>
+        <li class="fragment answer">Orçamento sem equipe, sem API e sem reserva de contingência</li>
+        <li class="fragment answer">Risco genérico: sem probabilidade, impacto, resposta nem dono</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="divider" data-num="Parte 4" data-h1="O plano em uma página" data-sub="Project Model Canvas"></section>
+
+<section data-title="4.1 — Project Model Canvas">
+  <p class="small">Proposto por J. Finocchio Jr. (2013): o plano inteiro em uma folha, montado em equipe com post-its. Lê-se da esquerda para a direita.</p>
+  <div class="pmc">
+    <div class="col"><b>Por quê?</b>
+      <div class="blk"><strong>Justificativas</strong>Alunos não acham as normas</div>
+      <div class="blk"><strong>Objetivo SMART</strong>100% das vigentes até 31/07…</div>
+      <div class="blk"><strong>Benefícios</strong>Menos dúvidas na secretaria</div></div>
+    <div class="col"><b>O quê?</b>
+      <div class="blk"><strong>Produto</strong>Portal com busca e chat</div>
+      <div class="blk"><strong>Requisitos</strong>Citar a fonte; sem login; acessível</div></div>
+    <div class="col"><b>Quem?</b>
+      <div class="blk"><strong>Stakeholders externos</strong>Reitoria, jurídico, DCE</div>
+      <div class="blk"><strong>Equipe</strong>Coordenador, tech lead, 3 bolsistas</div></div>
+    <div class="col"><b>Como?</b>
+      <div class="blk"><strong>Premissas</strong>Acesso aos PDFs originais</div>
+      <div class="blk"><strong>Grupos de entregas</strong>Acervo · Busca e chat · Ambiente · Piloto</div>
+      <div class="blk"><strong>Restrições</strong>R$ 17.820; 13 semanas; LGPD</div></div>
+    <div class="col"><b>Quando e quanto?</b>
+      <div class="blk"><strong>Riscos</strong>Resposta errada; OCR ruim</div>
+      <div class="blk"><strong>Linha do tempo</strong>Marcos nas semanas 2, 5, 9, 11 e 13</div>
+      <div class="blk"><strong>Custos</strong>Equipe, nuvem, API, reserva</div></div>
+  </div>
+</section>
+
+<section class="divider" data-variant="lab" data-num="Mão na massa" data-h1="🛠️ O canvas do seu projeto" data-sub="O projeto da disciplina começa hoje"></section>
+
+<section data-title="🛠️ Atividade — Canvas do projeto da disciplina">
+  <div class="game-card lab">
+    <h4>Em grupos <span class="timer">30 min</span></h4>
+    <p class="small">Escolham um problema real de ambiente computacional (do campus, de um laboratório, de uma empresa onde alguém trabalha) e montem o <strong>Project Model Canvas</strong> do projeto.</p>
+  </div>
+  <div class="grid-2">
+    <ul class="checklist small">
+      <li>Objetivo passa no teste SMART</li>
+      <li>Escopo tem pelo menos 3 itens <strong>fora</strong></li>
+      <li>Grupos de entregas cobrem todo o escopo</li>
+      <li>Pelo menos 3 riscos, cada um com uma resposta</li>
+    </ul>
+    <div class="note-box">
+      <p class="small"><strong>Nos últimos 10 minutos</strong>, cada grupo troca de canvas com o vizinho e aplica o checklist ao lado. Devolvam com <strong>um</strong> elogio e <strong>uma</strong> correção.</p>
+    </div>
+  </div>
+</section>
+
+<section data-title="Síntese da aula">
+  <div class="grid-2">
+    <ul class="small">
+      <li>Projeto é <strong>temporário</strong> e <strong>único</strong>. O que ele entrega precisa ser operado depois.</li>
+      <li>Escopo, prazo e custo andam juntos: mexeu em um, mexeu nos outros.</li>
+      <li>Objetivo <strong>SMART</strong> e escopo com o que fica <strong>de fora</strong>.</li>
+      <li>EAP → estimativas de três pontos → <strong>caminho crítico</strong>.</li>
+    </ul>
+    <ul class="small">
+      <li>Orçamento com <strong>reserva</strong>; atenção ao OPEX que fica.</li>
+      <li><strong>RACI</strong>: exatamente um responsável final por atividade.</li>
+      <li>Riscos: probabilidade × impacto, uma resposta concreta e um dono.</li>
+      <li>O plano é iterativo: riscos e custos fazem o escopo encolher.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-title="Para a próxima aula">
+  <div class="grid-60-40">
+    <div class="game-card challenge">
+      <h4>Entrega do grupo</h4>
+      <p class="small">Um PDF de até 2 páginas com:</p>
+      <ol class="small">
+        <li>O canvas revisado com o feedback da turma</li>
+        <li>A EAP com 2 níveis</li>
+        <li>O cronograma (Gantt) com o caminho crítico destacado</li>
+        <li>A matriz com pelo menos 5 riscos, cada um com resposta e dono</li>
+      </ol>
+    </div>
+    <div class="highlight-box">
+      <h4>Próxima aula: Metodologias Ágeis</h4>
+      <p class="small">Scrum e Kanban: como transformar este plano em iterações curtas, e quando <em>não</em> usar ágil em infraestrutura.</p>
+    </div>
+  </div>
+</section>
+
+<section data-title="Referências">
+  <ul class="small">
+    <li>Project Management Institute. <em>A Guide to the Project Management Body of Knowledge (PMBOK Guide)</em>, 7ª ed. PMI, 2021.</li>
+    <li>J. Finocchio Jr. <em>Project Model Canvas: gerenciamento de projetos sem burocracia</em>. Elsevier, 2013.</li>
+    <li>K. Schwaber, J. Sutherland. <em>The Scrum Guide</em>, 2020.</li>
+    <li>Brasil. Lei nº 13.709/2018, Lei Geral de Proteção de Dados Pessoais (LGPD).</li>
+    <li>ProjectLibre e GitHub Projects: documentação oficial.</li>
+  </ul>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>

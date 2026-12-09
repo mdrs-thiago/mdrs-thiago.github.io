@@ -991,7 +991,7 @@ window.portfolioData.disciplinas = [
             { "data": "28/04", "topico": "Apresentação Parcial", "tipo": "entrega" }
         ],
         "aulas": [
-            { "titulo": "Aula 1: Gerenciamento de Projeto", "link": "projeto_ambiente_computacional/uerj_pac_gerenciamento_projetos.pptx", "resumo": "Fundamentos para o gerenciamento e o ciclo de vida de um projeto." }
+            { "titulo": "Aula 1: Planejando um projeto", "link": "projeto_ambiente_computacional/slides/aula01.html", "resumo": "Projeto × operação, ciclos de vida, objetivo SMART, escopo, EAP, caminho crítico, orçamento, RACI, riscos e Project Model Canvas." }
         ]
     },
 
